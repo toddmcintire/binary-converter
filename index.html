@@ -1,0 +1,23 @@
+<html>
+<head>
+	<meta charset="utf-8"/>
+    <script src="wasm_exec.js"></script>
+    <script defer>
+            const go = new Go();
+            WebAssembly.instantiateStreaming(fetch("main.wasm"), go.importObject).then((result) => {
+                go.run(result.instance);
+            });
+    </script>
+</head>
+<body>
+    <form>
+	<label for="binInput">enter binary text:
+	<input type="text" name="binInput" id="binInput" style="width: 300px; height: 50px;"/>
+    
+    </form>
+    <label for="binOutput">translated text:
+    <input type="text" name="binOutput" id="binOutput" style="width: 300px; height: 50px;"/>
+    <br>
+    <input type="button" value="Submit", id="binSubmit">	
+</body>
+</html>
